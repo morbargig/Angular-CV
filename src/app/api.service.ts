@@ -7,7 +7,7 @@ import { finalize } from "rxjs/operators";
 export interface Pdf {
   HebPDF?: string,
   EngPDF?: string,
-  language?: string,
+  language?: keyof Omit<Pdf, "language">,
   linkedin?: string,
 }
 @Injectable({
@@ -16,17 +16,9 @@ export interface Pdf {
 export class ApiService {
   pdfRef: AngularFireObject<any>;   // Reference to pdf object, its an Observable 
   username: string = "mor bargig"
-  private password: string
 
   // Inject AngularFireDatabase Dependency in Constructor
-  constructor(private db: AngularFireDatabase, private storage: AngularFireStorage) {
-    this.password = environment.adminPassword
-  }
-
-  // verify admin to edit pdf files
-  verifyAdmin(password: string) {
-    return password === this.password
-  }
+  constructor(private db: AngularFireDatabase, private storage: AngularFireStorage) { }
 
   // create new pdf file if there isn't
   newPdf() {
@@ -46,17 +38,18 @@ export class ApiService {
 
   // Update pdf Object
   updatePdf(upDate: Pdf) {
-    let { pdfRef } = this
-    for (let i in upDate) {
+    const { pdfRef } = this
+    for (const i in upDate) {
       upDate[i] = upDate[i] || pdfRef[i]
     }
     this.pdfRef.update(
       upDate
     )
   }
+
   // Uploade Pdf file return Promise wich return url
   uplodadPdf(uploadedImage: any) {
-    let name = uploadedImage.name;
+    let { name } = uploadedImage;
     name = `CV/${this.username}/` + name
     const fileRef = this.storage.ref(name);
     return new Promise<any>((resolve, reject) => {

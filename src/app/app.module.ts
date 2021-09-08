@@ -3,19 +3,37 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AngularFireModule } from '@angular/fire';
 import { AngularFireDatabaseModule } from '@angular/fire/database';
 import { environment } from 'src/environments/environment';
-
 import { AppComponent } from './app.component';
-
+import { AngularFireStorageModule } from '@angular/fire/storage';
+import { TranslateModule, TranslateStore, TranslateService } from '@ngx-translate/core';
+import {  AngularFireAuthModule } from '@angular/fire/auth';
 @NgModule({
+
+  imports: [
+    BrowserModule,
+    TranslateModule.forRoot(
+      //   {
+      //   loader: {
+      //     provide: TranslateLoader,
+      //     useFactory: translateServerLoaderFactory,
+      //     deps: [TransferState]
+      //   }
+      // }
+    ),
+    AngularFireAuthModule,
+    AngularFireModule.initializeApp(environment.firebaseConfig),
+    AngularFireDatabaseModule,
+    AngularFireStorageModule,
+  ],
   declarations: [
     AppComponent
   ],
-  imports: [
-    BrowserModule,
-    AngularFireModule.initializeApp(environment.firebaseConfig),
-    AngularFireDatabaseModule
+  providers: [
+    TranslateStore,
+    TranslateService,
+    // AuthenticationService,
+    // { provide: AUTH_SETTINGs, useValue: { appVerificationDisabledForTesting: true } },
   ],
-  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

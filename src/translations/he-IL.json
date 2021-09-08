@@ -1,0 +1,18 @@
+{
+    "App.UploadImage": "העלה קובץ",
+    "App.CVTile": "מור ברגיג קו\"ח",
+    "App.Menu": "תפריט",
+    "App.Menu.Pdf": "קובץ קו\"ח",
+    "App.Menu.MyWebSite": "האתר שלי",
+    "App.Menu.GitHub": "גיטהאב",
+    "App.Menu.LinkedIn": "לינקדין",
+    "App.Menu.Contact": "צור קשר",
+    "App.Menu.Email": "מייל",
+    "App.Menu.IsAdmin": "מנהל ?",
+    "App.Menu.Portfolio": "תיק עבודות",
+    "App.MorBargigBrand": "מותג מור ברגיג",
+    "App.Language.linkedin": "לינקדין",
+    "App.Language.HebPDF": "עברית",
+    "App.Language.EngPDF": "אנגלית",
+    "App.IframeNotSupported": "נראה שהדפדפן שלך לא תומך בסוג התצוגה הזה"
+}

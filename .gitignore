@@ -24,6 +24,7 @@ speed-measure-plugin*.json
 *.sublime-workspace
 
 # IDE - VSCode
+.evt
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json

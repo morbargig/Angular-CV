@@ -13,13 +13,23 @@
 
     .topnav {
         width: 100%;
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
         overflow: hidden;
         background-color: #333;
         position: relative;
     }
 
+    #myLinks {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+
     .topnav a {
-        float: left;
         color: white;
         padding: 14px 16px;
         text-decoration: none;
@@ -27,7 +37,6 @@
     }
 
     .topnav a.Admin {
-        float: right;
         background-color: black
     }
 
@@ -39,12 +48,6 @@
         background-color: #4CAF50;
         color: white;
     }
-
-    .topnav a.Portfolio {
-        float: right;
-        /* color: black; */
-    }
-
 
     button {
         background-color: #4CAF50;
@@ -76,37 +79,35 @@
 
 <div class="new-container">
     <div>
-        <div *ngIf="changePdf">
-            <input type="file" (change)="handleImage($event)" />
-            <button (click)="handleUpload()">Upload Image</button>
-        </div>
-        <h2 class="header text-to-center">
-            {{ pdf?.language !== "HebPDF" ? "Mor Bargig CV" : ' מור ברגיג קו"ח' }}
+        <h2 class="header text-to-center" translate>
+            App.CVTile
         </h2>
-        <div class="full-width font-size-16">
-            <button *ngFor="let btn of buttonsText" [class]="btn.name === pdf?.language ? 'disabled' : null"
-                [name]="btn.name" [style]="pdf?.language === 'HebPDF' ? 'float: right;' : 'float: left;'"
-                (click)="getPDF(btn.name)">
-                {{ pdf?.language === "HebPDF" ? btn.hName : btn.eName }}
+        <div class="full-width font-size-16" style="display: flex; justify-content: start;">
+            <button *ngFor="let btn of buttonsText" [disabled]="btn.name === pdf?.language ? true : null"
+                [class]="btn.name === pdf?.language ? 'disabled' : null" [name]="btn.name" (click)="getPDF(btn.name)">
+                {{ ('App.Language.' + btn?.name) | translate }}
             </button>
         </div>
         <div class="topnav">
-            <a (click)="openMenuFunc()" class="active">Menu</a>
+            <a (click)="this.openMenu = !this.openMenu" class="active" translate>App.Menu</a>
             <div *ngIf="openMenu;else closeMenu" id="myLinks" class="full-width">
                 <span class="links-container">
-                    <a [href]="url" target="blank">pdf</a>
-                    <a href="https://5d60919cef31b.site123.me/" target="blank">My Web Site</a>
-                    <a href="https://github.com/morbargig" target="blank">GitHub</a>
-                    <a href="https://www.linkedin.com/in/mor-bargig-744854182/" target="blank">LinkedIn</a>
-                    <a href="tel:+972 52-861-2379" target="blank"> Contact </a>
-                    <a href="mailto:mobargig@gmail.com" target="blank"> Email</a>
+                    <a [href]="url" target="blank" translate>App.Menu.Pdf</a>
+                    <a href="https://5d60919cef31b.site123.me/" target="blank" translate>App.Menu.MyWebSite</a>
+                    <a href="https://github.com/morbargig" target="blank" translate>App.Menu.GitHub</a>
+                    <a href="https://www.linkedin.com/in/mor-bargig-744854182/" target="blank"
+                        translate>App.Menu.LinkedIn</a>
+                    <a href="tel:+972 52-861-2379" target="blank" translate> App.Menu.Contact </a>
+                    <a href="mailto:mobargig@gmail.com" target="blank" translate> App.Menu.Email</a>
                 </span>
-                <a (click)="admin()" class="Admin">Admin ?</a>
+                <button *ngIf="!isAdmin else admin" type="button" (click)="adminLogin()"
+                    style="background-color: black; margin: 0;" class="Admin" translate>App.Menu.IsAdmin</button>
             </div>
             <ng-template #closeMenu class="full-width">
-                <a class="Portfolio" href="https://morbargig.github.io/" target="blank">
-                    Portfolio <span></span>
-                    <img class="Portfolio-img" src="assets/smallMorBargigSig.png" alt="Mor Bargig Brand"
+                <a class="Portfolio" href="https://morbargig.github.io/" target="blank" translate>
+                    App.Menu.Portfolio <span></span>
+                    <img class="Portfolio-img" src="assets/smallMorBargigSig.png"
+                        [alt]="'App.MorBargigBrand' | translate"
                         [style]="'border-radius: 50%; margin-left: 0.25em height: 1em; width: 1em; vertical-align: text-bottom;'" />
                 </a>
             </ng-template>
@@ -114,7 +115,7 @@
         <div *ngIf="isMobile() else desktopPdf">
             <!-- [height]="`${$px > 3 ? 550 * $px : 5000 * $px}px`" frameBorder="0" scrolling="yes" -->
             <iframe title="pdf" id="pdf" name="pdf" [src]="url" width="100%" style="height: 150vw">
-                <p>It appears your web browser doesn't support iframes.</p>
+                <p translate> App.IframeNotSupported</p>
             </iframe>
         </div>
 
@@ -125,3 +126,11 @@
         </ng-template>
     </div>
 </div>
+
+
+<ng-template #admin>
+    <button type="button" class="admin" (click)="fileInput.click()">
+        <span translate> App.UploadImage</span>
+        <input #fileInput type="file" (change)="handleImage($event)" style="display:none;" />
+    </button>
+</ng-template>

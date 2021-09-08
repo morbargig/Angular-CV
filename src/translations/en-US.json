@@ -1,0 +1,18 @@
+{
+    "App.UploadImage": "Upload file",
+    "App.CVTile": "Mor Bargig CV",
+    "App.Menu": "Menu",
+    "App.Menu.Pdf": "Pdf",
+    "App.Menu.MyWebSite": "My Web Site",
+    "App.Menu.GitHub": "GitHub",
+    "App.Menu.LinkedIn": "LinkedIn",
+    "App.Menu.Contact": "Contact",
+    "App.Menu.Email": "Email",
+    "App.Menu.IsAdmin": "Admin ?",
+    "App.Menu.Portfolio": "Portfolio",
+    "App.MorBargigBrand": "Mor Bargig Brand",
+    "App.Language.linkedin": "Linkedin",
+    "App.Language.HebPDF": "Hebrew",
+    "App.Language.EngPDF": "English",
+    "App.IframeNotSupported": "It appears your web browser doesn't support iframes."
+}
