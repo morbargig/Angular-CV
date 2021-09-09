@@ -1,0 +1,139 @@
+@import "./style/variables.less";
+
+
+:host {
+  background: linear-gradient(60deg, #ffffff00, #000000);
+}
+
+
+:host {
+  overflow: hidden;
+  position: relative;
+}
+
+.app-bg {
+  opacity: .6;
+  position: absolute;
+  background: url('../assets/smallMorBargigSig.png');
+  background-position: center;
+  background-size: 0.3125rem;
+  height: 100% !important;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+}
+
+.app-content {
+  position: relative;
+}
+
+.text-to-center {
+  text-align: center
+}
+
+.topnav {
+  width: 100%;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  overflow: hidden;
+  background-color: #333;
+  position: relative;
+}
+
+#myLinks {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.topnav a {
+  color: white;
+  text-decoration: none;
+}
+
+.topnav a.Admin {
+  background-color: black
+}
+
+.topnav a:hover {
+  background-color: #ddd;
+}
+
+.active {
+  background-color: #4CAF50;
+  color: white;
+}
+
+button {
+  background-color: #4CAF50;
+  /* Green */
+  border: none;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  -webkit-transition-duration: 0.4s;
+  /* Safari */
+  transition-duration: 0.4s;
+}
+
+
+button:hover {
+  box-shadow: 0 0.75rem 1rem 0 rgba(0, 0, 0, 0.24), 0 1.0625rem 3.125rem 0 rgba(0, 0, 0, 0.19);
+}
+
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media @Mobile {
+  button {
+    font-size: 0.5rem;
+    padding: 0.4rem 1rem;
+    margin: 0.25rem 0.125rem;
+  }
+
+  .topnav {
+    a {
+      padding: 0.25rem 0.3rem;
+      font-size: 0.55rem;
+    }
+
+    button {
+      font-size: 0.55rem;
+    }
+  }
+
+  .app-bg {
+    background-size: 0.3125rem;
+  }
+}
+
+@media @Desktop {
+  button {
+    font-size: 2rem;
+    padding: 1rem 2.25rem;
+    margin: 0.5rem 0.25rem;
+  }
+
+  .topnav {
+    a {
+      padding: 1rem 1.25rem;
+      font-size: 2rem;
+    }
+  }
+
+  .cv-title {
+    font-size: 3.25rem;
+  }
+
+  .app-bg {
+    background-size: 0.6rem;
+  }
+}

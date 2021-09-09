@@ -1,11 +1,13 @@
-import { Component, EventEmitter, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { ApiService, Pdf } from './api.service';
+import { ApiService, Pdf } from './services/api.service';
 import { I18nService, languageEnum } from './i18n/i18n-service.service';
 import firebase from "firebase/app";
 import { AngularFireAuth } from '@angular/fire/auth';
 import { takeUntil } from 'rxjs/operators';
 import { of } from 'rxjs';
+import { WindowsSizeHandleService } from './services/windows-size-handle.service';
+import { BaseComponent } from './base/base/base.component';
 
 enum languageTypeEnum {
   EngPDF = 1,
@@ -17,7 +19,7 @@ enum languageTypeEnum {
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.less']
 })
-export class AppComponent implements OnInit, OnDestroy {
+export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
   pdf: Pdf
   openMenu: boolean = false
   changePdf: boolean = false
@@ -30,10 +32,8 @@ export class AppComponent implements OnInit, OnDestroy {
     { name: "linkedin" }
   ]
 
-  private ended: EventEmitter<boolean> = new EventEmitter<boolean>()
-
   public get isAdmin(): boolean {
-    return this?.user?.email === 'morbargig@gmail.com'
+    return this?.user?.email === 'morbargig@gmail.com/'
   }
 
   private user: firebase.User
@@ -42,10 +42,13 @@ export class AppComponent implements OnInit, OnDestroy {
     private PdfApi: ApiService,
     private sanitizer: DomSanitizer,
     private i18nService: I18nService,
-    public auth: AngularFireAuth
+    public auth: AngularFireAuth,
+    private windowsSizeHandleService: WindowsSizeHandleService
   ) {
+    super()
+    this.windowsSizeHandleService?.ngOnInit()
     this.saveUrl(this.url)
-    this.auth.user?.pipe(takeUntil(this.ended)).subscribe(user =>
+    this.auth.user?.pipe(takeUntil(this.destroyed)).subscribe(user =>
       this.user = user
     )
   }
@@ -55,7 +58,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.PdfApi.getPdf().valueChanges()?.pipe(takeUntil(this.ended)).subscribe(data => {
+    this.PdfApi.getPdf().valueChanges()?.pipe(takeUntil(this.destroyed)).subscribe(data => {
       this.pdf = data
       this.i18nService.language = languageEnum?.[languageTypeEnum?.[this.pdf.language]]
       this.saveUrl(this.pdf[this.pdf.language])
@@ -117,7 +120,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    this.ended.next(true)
-    this.i18nService.destroy();
+    this.i18nService.destroy()
+    super.ngOnDestroy();
   }
 }

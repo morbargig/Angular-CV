@@ -7,6 +7,7 @@ import { AppComponent } from './app.component';
 import { AngularFireStorageModule } from '@angular/fire/storage';
 import { TranslateModule, TranslateStore, TranslateService } from '@ngx-translate/core';
 import {  AngularFireAuthModule } from '@angular/fire/auth';
+import { BaseComponent } from './base/base/base.component';
 @NgModule({
 
   imports: [
@@ -26,7 +27,7 @@ import {  AngularFireAuthModule } from '@angular/fire/auth';
     AngularFireStorageModule,
   ],
   declarations: [
-    AppComponent
+    AppComponent,
   ],
   providers: [
     TranslateStore,
