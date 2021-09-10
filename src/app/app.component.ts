@@ -33,7 +33,7 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
   ]
 
   public get isAdmin(): boolean {
-    return this?.user?.email === 'morbargig@gmail.com/'
+    return this?.user?.email === 'morbargig@gmail.com'
   }
 
   private user: firebase.User
