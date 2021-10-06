@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ApiService, Pdf } from './services/api.service';
 import { I18nService, languageEnum } from './i18n/i18n-service.service';
@@ -69,8 +69,8 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
     this.PdfApi.newPdf()
   }
 
-  handleImage = (e: any) => {
-    const image = e?.target?.files?.[0];
+  handleImage = (e: Event) => {
+    const image: File = ((e?.target as any)?.files as File[])?.[0];
     this.uploadedImage = image;
     if (!!image) {
       this.handleUpload()

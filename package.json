@@ -11,10 +11,12 @@
     "deploy": "ng deploy --base-href=/Angular-CV/",
     "build.prod": "ng build --aot --prod --progress false --base-href \"https://morbargig.github.io/Angular-CV/\"",
     "kill": "sudo kill -9 $(sudo lsof -t -i:4200)",
+    "push": "git add . && git commit -m \"`echo \"Auto commit by $(git config user.name) at $(date +%Y-%m-%dT%H:%M%z)\"`\"&& git push origin master",
+    "docker-kill": "docker rm --force ng-cv-container",
+    "docker-build": "ng build --prod --sourceMap && docker build -t ng-cv-image . && docker rm --force ng-cv-container &&  docker run --name ng-cv-container -d -p 4200:80 ng-cv-image",
     "heroku": "concurrently \"set HTTPS=true&&ng serve\" \"heroku local -p 3030\"",
     "noServer": "set HTTPS=true&&ng serve",
     "server": "node server",
-    "gitPush": "git add .&&git commit -m \"automatic commit\"&&git push origin master",
     "herokuPush": "git add .&&git commit -m \"automatic commit\"&&git push heroku master"
   },
   "private": true,
