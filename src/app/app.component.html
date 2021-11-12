@@ -35,7 +35,7 @@
             </a>
         </ng-template>
     </div>
-    <div *ngIf="isMobile() else desktopPdf">
+    <div *ngIf="isMobile else desktopPdf">
         <!-- [height]="`${$px > 3 ? 550 * $px : 5000 * $px}px`" frameBorder="0" scrolling="yes" -->
         <iframe title="pdf" id="pdf" name="pdf" [src]="url" width="100%" style="height: 150vw">
             <p translate> App.IframeNotSupported</p>
