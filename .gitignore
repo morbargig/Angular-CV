@@ -24,8 +24,6 @@ speed-measure-plugin*.json
 *.sublime-workspace
 
 # IDE - VSCode
-.env
-.env.ts
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
@@ -46,6 +44,3 @@ testem.log
 # System Files
 .DS_Store
 Thumbs.db
-
-# env 
-environment.ts

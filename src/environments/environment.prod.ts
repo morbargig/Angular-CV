@@ -1,4 +1,3 @@
-// import { env } from './.env';
 import { apiKey, authDomain, databaseURL, projectId, storageBucket, messagingSenderId, appId } from './firebaseConfig/firebaseConfig.json'
 
 export const environment = {
