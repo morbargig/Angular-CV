@@ -3,7 +3,7 @@
 	url = https://github.com/morbargig/config.git
 [submodule "src/environments/firebaseConfig"]
 	path = src/environments/firebaseConfig
-	url = git@gist.github.com:a95512ebfbd1298b5f0299683d3a61c1.git
+	url = git@github.com:morbargig/firebase-config.git
 [submodule "firebaseConfig"]
 	path = firebaseConfig
 	url = git@gist.github.com:a95512ebfbd1298b5f0299683d3a61c1.git
