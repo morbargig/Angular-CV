@@ -1,16 +1,8 @@
-import { apiKey, authDomain, databaseURL, projectId, storageBucket, messagingSenderId, appId } from './firebaseConfig/firebaseConfig.json'
+import * as firebaseConfig from './firebaseConfig/firebaseConfig.json'
 
 export const environment = {
   production: true,
   defaultLanguage: 'en-US',
   supportedLanguages: ['en-US', 'he-IL'],
-  firebaseConfig: {
-    apiKey,
-    authDomain,
-    databaseURL,
-    projectId,
-    storageBucket,
-    messagingSenderId,
-    appId,
-  }
+  firebaseConfig
 };
