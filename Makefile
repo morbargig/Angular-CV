@@ -2,7 +2,8 @@ SHELL=/bin/bash
 
 auto-commit: 
 	echo `git add . && git commit -m "Auto commit by $$(git config user.name) at $$(date +%Y-%m-%dT%H:%M%z)" && git push --recurse-submodules=on-demand origin $$(git branch --show-current)`
-
+push:
+	git push --recurse-submodules=on-demand origin $$(git branch --show-current)
 pull:
 	echo `git pull --recurse-submodules origin $$(git branch --show-current) && $$(make submodule-update)`
 
