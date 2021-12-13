@@ -8,5 +8,11 @@ get-remote:
 	echo `git config --get remote.origin.url`
 clone:
 	echo `git clone --recurse-submodules origin $$(git branch --show-current)`
+clone:
+	echo `git clone --recurse-submodules origin $$(git branch --show-current)`
+init-submodule:
+	echo `git submodule update --init --recursive -j 8`
 
-	
+submodule-update:
+	echo `git submodule update --remote`
+
