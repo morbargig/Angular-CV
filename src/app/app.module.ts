@@ -8,7 +8,6 @@ import { AngularFireStorageModule } from '@angular/fire/storage';
 import { TranslateModule, TranslateStore, TranslateService } from '@ngx-translate/core';
 import { AngularFireAuthModule } from '@angular/fire/auth';
 @NgModule({
-
   imports: [
     BrowserModule,
     TranslateModule.forRoot(),
