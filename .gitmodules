@@ -1,0 +1,3 @@
+[submodule "config"]
+	path = src/environments/config
+	url = https://github.com/morbargig/config.git
