@@ -8,6 +8,7 @@ import { takeUntil } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { WindowsSizeHandleService } from './services/windows-size-handle.service';
 import { BaseComponent } from './core/base/base.component';
+import { environment } from '../environments/environment.prod';
 
 enum languageTypeEnum {
   EngPDF = 1,
@@ -46,6 +47,9 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
     private windowsSizeHandleService: WindowsSizeHandleService,
   ) {
     super()
+    environment
+    console.log(environment)
+    debugger
     this.windowsSizeHandleService?.ngOnInit()
     this.safeUrl(this.url)
     this.auth.user?.pipe(takeUntil(this.destroyed)).subscribe(user =>
