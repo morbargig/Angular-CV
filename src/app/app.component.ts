@@ -47,9 +47,6 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
     private windowsSizeHandleService: WindowsSizeHandleService,
   ) {
     super()
-    environment
-    console.log(environment)
-    debugger
     this.windowsSizeHandleService?.ngOnInit()
     this.safeUrl(this.url)
     this.auth.user?.pipe(takeUntil(this.destroyed)).subscribe(user =>
