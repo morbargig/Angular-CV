@@ -1,3 +1,6 @@
 [submodule "config"]
 	path = src/environments/config
 	url = https://github.com/morbargig/config.git
+[submodule "src/environments/firebaseConfig"]
+	path = src/environments/firebaseConfig
+	url = https://gist.github.com/d0f59731e54bf4d0183708d90a3b9c83.git
