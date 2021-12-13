@@ -16,4 +16,3 @@ init-submodule:
 
 submodule-update:
 	echo `git submodule update --remote`
-
