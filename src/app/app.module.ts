@@ -7,6 +7,7 @@ import { AppComponent } from './app.component';
 import { AngularFireStorageModule } from '@angular/fire/storage';
 import { TranslateModule, TranslateStore, TranslateService } from '@ngx-translate/core';
 import { AngularFireAuthModule } from '@angular/fire/auth';
+// import { IframeAutoHeightDirective } from './directives/iframeAutoHeight.directive';
 @NgModule({
   imports: [
     BrowserModule,
@@ -18,6 +19,7 @@ import { AngularFireAuthModule } from '@angular/fire/auth';
   ],
   declarations: [
     AppComponent,
+    // IframeAutoHeightDirective,
   ],
   providers: [
     TranslateStore,

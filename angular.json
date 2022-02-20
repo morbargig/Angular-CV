@@ -59,6 +59,32 @@
                   "maximumError": "10kb"
                 }
               ]
+            },
+            "dev": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.dev.ts"
+                }
+              ],
+              "sourceMap": true,
+              "namedChunks": false,
+              "aot": false,
+              "extractLicenses": false,
+              "vendorChunk": false,
+              "buildOptimizer": false,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb",
+                  "maximumError": "10kb"
+                }
+              ]
             }
           }
         },
@@ -70,6 +96,9 @@
           "configurations": {
             "production": {
               "browserTarget": "ng-cv:build:production"
+            },
+            "dev": {
+              "browserTarget": "ng-cv:build:dev"
             }
           }
         },
@@ -118,6 +147,9 @@
           "configurations": {
             "production": {
               "devServerTarget": "ng-cv:serve:production"
+            },
+            "dev": {
+              "devServerTarget": "ng-cv:serve:dev"
             }
           }
         },
