@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ApiService, Pdf } from './services/api.service';
 import { I18nService, languageEnum } from './i18n/i18n-service.service';
@@ -8,7 +8,6 @@ import { takeUntil } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { WindowsSizeHandleService } from './services/windows-size-handle.service';
 import { BaseComponent } from './core/base/base.component';
-import { environment } from '../environments/environment.prod';
 
 enum languageTypeEnum {
   EngPDF = 1,
@@ -35,6 +34,19 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
 
   public get isAdmin(): boolean {
     return this?.user?.email === 'morbargig@gmail.com'
+  }
+
+  @ViewChild('headerView') headerView: ElementRef;
+  viewHeight: number;
+
+  get pdfViewHeight() {
+    return window.innerHeight - (this.headerView?.nativeElement?.offsetHeight || 0) - this.topToolbarHeight;
+  }
+  get topToolbarHeight() {
+    if (this.isMobile) {
+      return 0
+    }
+    return 0
   }
 
   private user: firebase.User

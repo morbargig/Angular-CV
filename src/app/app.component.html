@@ -1,51 +1,56 @@
 <div class="app-bg"></div>
 <div class="app-content">
-    <div class="header-background">
-        <h2 class="cv-title text-to-center" style="margin: 0;" translate>
-            App.CVTile
-        </h2>
-        <div style="opacity: 1;" class="full-width font-size-16" style="display: flex; justify-content: start;">
-            <button *ngFor="let btn of buttonsText" [disabled]="btn.name === pdf?.language ? true : null"
-                [class]="btn.name === pdf?.language ? 'disabled' : null" [name]="btn.name" (click)="getPDF(btn.name)">
-                {{ ('App.Language.' + btn?.name) | translate }}
-            </button>
-        </div>
-    </div>
-    <div class="topnav" style="opacity: 1;">
-        <a (click)="this.openMenu = !this.openMenu" class="active" translate>App.Menu</a>
-        <div *ngIf="openMenu;else closeMenu" id="myLinks" class="full-width">
-            <div class="links-container" style="height: 100%; display: flex; align-items: center;">
-                <a [href]="url" target="blank" translate>App.Menu.Pdf</a>
-                <a href="https://5d60919cef31b.site123.me/" target="blank" translate>App.Menu.MyWebSite</a>
-                <a href="https://github.com/morbargig" target="blank" translate>App.Menu.GitHub</a>
-                <a href="https://www.linkedin.com/in/mor-bargig-744854182/" target="blank"
-                    translate>App.Menu.LinkedIn</a>
-                <a href="tel:+972 52-861-2379" target="blank" translate> App.Menu.Contact </a>
-                <a href="mailto:mobargig@gmail.com" target="blank" translate> App.Menu.Email</a>
+    <div #headerView>
+        <div class="header-background">
+            <h2 class="cv-title text-to-center" style="margin: 0;" translate>
+                App.CVTile
+            </h2>
+            <div style="opacity: 1;" class="full-width font-size-16" style="display: flex; justify-content: start;">
+                <button *ngFor="let btn of buttonsText" [disabled]="btn.name === pdf?.language ? true : null"
+                    [class]="btn.name === pdf?.language ? 'disabled' : null" [name]="btn.name"
+                    (click)="getPDF(btn.name)">
+                    {{ ('App.Language.' + btn?.name) | translate }}
+                </button>
             </div>
-            <a *ngIf="!isAdmin else admin" (click)="adminLogin()"
-                style="background-color: black; margin: 0; height: 100%; display: flex; align-items: center;"
-                class="Admin" translate>App.Menu.IsAdmin</a>
         </div>
-        <ng-template #closeMenu class="full-width">
-            <a class="Portfolio" href="https://morbargig.github.io/" target="blank" translate>
-                App.Menu.Portfolio <span></span>
-                <img class="Portfolio-img" src="assets/smallMorBargigSig.png" [alt]="'App.MorBargigBrand' | translate"
-                    [style]="'border-radius: 50%; margin-left: 0.25em height: 1em; width: 1em; vertical-align: text-bottom;'" />
-            </a>
-        </ng-template>
+        <div class="topnav" style="opacity: 1;">
+            <a (click)="this.openMenu = !this.openMenu" class="active" translate>App.Menu</a>
+            <div *ngIf="openMenu;else closeMenu" id="myLinks" class="full-width">
+                <div class="links-container" style="height: 100%; display: flex; align-items: center;">
+                    <a [href]="url" target="blank" translate>App.Menu.Pdf</a>
+                    <a href="https://5d60919cef31b.site123.me/" target="blank" translate>App.Menu.MyWebSite</a>
+                    <a href="https://github.com/morbargig" target="blank" translate>App.Menu.GitHub</a>
+                    <a href="https://www.linkedin.com/in/mor-bargig-744854182/" target="blank"
+                        translate>App.Menu.LinkedIn</a>
+                    <a href="tel:+972 52-861-2379" target="blank" translate> App.Menu.Contact </a>
+                    <a href="mailto:mobargig@gmail.com" target="blank" translate> App.Menu.Email</a>
+                </div>
+                <a *ngIf="!isAdmin else admin" (click)="adminLogin()"
+                    style="background-color: black; margin: 0; height: 100%; display: flex; align-items: center;"
+                    class="Admin" translate>App.Menu.IsAdmin</a>
+            </div>
+            <ng-template #closeMenu class="full-width">
+                <a class="Portfolio" href="https://morbargig.github.io/" target="blank" translate>
+                    App.Menu.Portfolio <span></span>
+                    <img class="Portfolio-img" src="assets/smallMorBargigSig.png"
+                        [alt]="'App.MorBargigBrand' | translate"
+                        [style]="'border-radius: 50%; margin-left: 0.25em height: 1em; width: 1em; vertical-align: text-bottom;'" />
+                </a>
+            </ng-template>
+        </div>
     </div>
+
     <ng-container *ngIf="isMobile else desktopPdf">
-        <iframe title="pdf" id="pdf" name="pdf" [src]="url" frameBorder=0 allow="fullscreen" style="width: 100%;
-        min-height: calc(100vw * 11/8.5*1.2);">
+        <iframe title="pdf" id="pdf" top-toolbar-height="{{topToolbarHeight}}" name="pdf" [src]="url" frameBorder=0
+            allow="fullscreen" height="{{pdfViewHeight}}">
             <p translate> App.IframeNotSupported</p>
         </iframe>
     </ng-container>
 
     <ng-template #desktopPdf>
-        <embed id="pdf" name="pdf" type="application/pdf" [src]="url" width="100%" height="1000px" alt="pdf"
+        <embed id="pdf" name="pdf" type="application/pdf" [src]="url" width="100%" height="{{pdfViewHeight}}" alt="pdf"
             pluginspage="http://www.adobe.com/products/acrobat/readstep2.html" background-color="0xFF525659"
-            top-toolbar-height="56" full-frame="" internalinstanceid="22" title="Mor Bargig" />
+            top-toolbar-height="{{topToolbarHeight}}" full-frame="" internalinstanceid="22" title="Mor Bargig" />
     </ng-template>
 </div>
 
