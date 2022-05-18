@@ -36,7 +36,7 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
     return this?.user?.email === 'morbargig@gmail.com'
   }
 
-  @ViewChild('headerView') headerView: ElementRef;
+  @ViewChild('headerView', { static: false }) headerView?: ElementRef;
   viewHeight: number;
 
   get pdfViewHeight() {

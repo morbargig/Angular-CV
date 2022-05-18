@@ -14,7 +14,7 @@
             </div>
         </div>
         <div class="topnav" style="opacity: 1;">
-            <a (click)="this.openMenu = !this.openMenu" class="active" translate>App.Menu</a>
+            <a (click)="openMenu = !openMenu" class="active" translate>App.Menu</a>
             <div *ngIf="openMenu;else closeMenu" id="myLinks" class="full-width">
                 <div class="links-container" style="height: 100%; display: flex; align-items: center;">
                     <a [href]="url" target="blank" translate>App.Menu.Pdf</a>

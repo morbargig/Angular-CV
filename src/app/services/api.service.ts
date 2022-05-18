@@ -48,8 +48,8 @@ export class ApiService {
 
   // Upload Pdf file return Promise which return url
   uploadPdf = (uploadedImage: any): Observable<any> => {
-    let { name } = uploadedImage;
-    name = `CV/${this.username}/` + name
+    const { name: uploadedImageName } = uploadedImage;
+    const name = `CV/${this.username}/` + uploadedImageName
     const fileRef = this.storage.ref(name);
     const task = this.storage.upload(name, uploadedImage)
     return task.snapshotChanges().pipe(

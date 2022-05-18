@@ -1,9 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Inject, Injectable } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { TranslateService, LangChangeEvent } from '@ngx-translate/core';
 import * as enUS from '../../translations/en-US.json';
 import * as heIL from '../../translations/he-IL.json';
 import { environment } from 'src/environments/environment';
+import { DOCUMENT } from '@angular/common';
 
 const languageKey = 'language';
 
@@ -51,7 +52,10 @@ export class I18nService {
     this.handleRtl()
   }
 
-  constructor(private translateService: TranslateService) {
+  constructor(
+    private translateService: TranslateService,
+    @Inject(DOCUMENT) private document: Document
+  ) {
     this.setTranslation(null);
     this.langChangeSubscription = this.translateService.onLangChange.subscribe((event: LangChangeEvent) => {
       localStorage.setItem(languageKey, event.lang);
@@ -120,6 +124,6 @@ export class I18nService {
 
   public handleRtl() {
     const isRtl = this.language === 'he-IL'
-    document.documentElement.setAttribute('dir', !!isRtl ? 'rtl' : 'ltr');
+    this.document.documentElement.setAttribute('dir', !!isRtl ? 'rtl' : 'ltr');
   }
 }
