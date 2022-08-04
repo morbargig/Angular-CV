@@ -1,28 +1,32 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { AngularFireModule } from '@angular/fire';
-import { AngularFireDatabaseModule } from '@angular/fire/database';
 import { environment } from 'src/environments/environment';
 import { AppComponent } from './app.component';
-import { AngularFireStorageModule } from '@angular/fire/storage';
-import { TranslateModule, TranslateStore, TranslateService } from '@ngx-translate/core';
-import { AngularFireAuthModule } from '@angular/fire/auth';
+import {
+  TranslateModule,
+  TranslateStore,
+  TranslateService,
+} from '@ngx-translate/core';
+import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import { getFirestore, provideFirestore } from '@angular/fire/firestore';
+import { provideAuth, getAuth } from '@angular/fire/auth';
+import { provideDatabase, getDatabase } from '@angular/fire/database';
+import { FIREBASE_OPTIONS } from '@angular/fire/compat';
 @NgModule({
   imports: [
     BrowserModule,
     TranslateModule.forRoot(),
-    AngularFireAuthModule,
-    AngularFireModule.initializeApp(environment.firebaseConfig),
-    AngularFireDatabaseModule,
-    AngularFireStorageModule,
+    provideFirebaseApp(() => initializeApp(environment.firebaseConfig as any)),
+    provideFirestore(() => getFirestore()),
+    provideAuth(() => getAuth()),
+    provideDatabase(() => getDatabase()),
   ],
-  declarations: [
-    AppComponent,
-  ],
+  declarations: [AppComponent],
   providers: [
     TranslateStore,
     TranslateService,
+    { provide: FIREBASE_OPTIONS, useValue: environment.firebaseConfig },
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
