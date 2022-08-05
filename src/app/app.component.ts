@@ -4,6 +4,7 @@ import {
   OnInit,
   ViewChild,
   ElementRef,
+  Inject,
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ApiService, Pdf } from './services/api.service';
@@ -14,6 +15,7 @@ import { of } from 'rxjs';
 import { WindowsSizeHandleService } from './services/windows-size-handle.service';
 import { BaseComponent } from './core/base/base.component';
 import { GoogleAuthProvider, User } from 'firebase/auth';
+import { DOCUMENT } from '@angular/common';
 
 enum languageTypeEnum {
   EngPDF = 1,
@@ -48,7 +50,7 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
 
   get pdfViewHeight() {
     return (
-      window.innerHeight -
+      this.document.defaultView.screen.availHeight -
       (this.headerView?.nativeElement?.offsetHeight || 0) -
       this.topToolbarHeight
     );
@@ -67,7 +69,8 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
     private sanitizer: DomSanitizer,
     private i18nService: I18nService,
     public auth: AngularFireAuth,
-    private windowsSizeHandleService: WindowsSizeHandleService
+    private windowsSizeHandleService: WindowsSizeHandleService,
+    @Inject(DOCUMENT) private document: Document
   ) {
     super();
     this.windowsSizeHandleService?.ngOnInit();
