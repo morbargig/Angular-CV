@@ -70,7 +70,7 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
     private i18nService: I18nService,
     public auth: AngularFireAuth,
     private windowsSizeHandleService: WindowsSizeHandleService,
-    @Inject(DOCUMENT) private document: Document
+    @Inject(DOCUMENT) public document: Document
   ) {
     super();
     this.windowsSizeHandleService?.ngOnInit();

@@ -3,6 +3,7 @@
 
 :host {
   background: linear-gradient(60deg, #ffffff00, #000000);
+
 }
 
 
@@ -10,6 +11,8 @@
   overflow: hidden;
   position: relative;
 }
+
+
 
 .app-bg {
   opacity: .6;
@@ -26,6 +29,17 @@
 
 .app-content {
   position: relative;
+}
+
+.header-background {
+  &.desktop {
+    display: flex;
+    flex-wrap: wrap;
+
+    >* {
+      flex: 0 0 33.333333%;
+    }
+  }
 }
 
 .text-to-center {
@@ -139,6 +153,6 @@ button:hover {
   }
 }
 
-#pdf{
-  width: 100%!important;
+#pdf {
+  width: 100% !important;
 }
