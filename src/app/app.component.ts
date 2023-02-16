@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ApiService, Pdf } from './services/api.service';
-import { I18nService, languageEnum } from './i18n/i18n-service.service';
+import { I18nService } from './i18n/i18n-service.service';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { takeUntil } from 'rxjs/operators';
 import { of } from 'rxjs';
@@ -45,7 +45,8 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
     return this?.user?.email === 'morbargig@gmail.com';
   }
 
-  @ViewChild('headerView', { static: false }) headerView?: ElementRef;
+  @ViewChild('headerView', { static: false })
+  headerView?: ElementRef<HTMLDivElement>;
   viewHeight: number;
 
   get pdfViewHeight() {
@@ -70,6 +71,7 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
     private i18nService: I18nService,
     public auth: AngularFireAuth,
     private windowsSizeHandleService: WindowsSizeHandleService,
+    // private cd: ChangeDetectorRef,
     @Inject(DOCUMENT) public document: Document
   ) {
     super();
@@ -89,13 +91,18 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    // if (this.headerView?.nativeElement?.onchange) {
+    //   this.headerView.nativeElement.onchange = (ev: Event) => {
+    //     this.cd.detectChanges();
+    //   };
+    // }
     this.PdfApi.getPdf
       .valueChanges()
       ?.pipe(takeUntil(this.destroyed))
       .subscribe((data) => {
         this.pdf = data;
-        this.i18nService.language =
-          languageEnum?.[languageTypeEnum?.[this.pdf.language]];
+        // this.i18nService.language =
+        //   languageEnum?.[languageTypeEnum?.[this.pdf.language]];
         this.safeUrl(this.pdf[this.pdf.language]);
       });
   }
@@ -148,7 +155,7 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
       language: name,
     };
     this.PdfApi.updatePdf(upDate);
-    this.i18nService.language = languageEnum?.[languageTypeEnum?.[name]];
+    // this.i18nService.language = languageEnum?.[languageTypeEnum?.[name]];
   }
 
   ngOnDestroy() {

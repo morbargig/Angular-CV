@@ -1,0 +1,18 @@
+{
+    "App.UploadImage": "Загрузить файл",
+    "App.CVTile": "Резюме Матери Баргиг",
+    "App.Menu": "Меню",
+    "App.Menu.Pdf": "Формат pdf",
+    "App.Menu.MyWebSite": "Мой веб-узел",
+    "App.Menu.GitHub": "ГитХаб",
+    "App.Menu.LinkedIn": "LinkedIn",
+    "App.Menu.Contact": "Контакт",
+    "App.Menu.Email": "Отправить по электронной почте",
+    "App.Menu.IsAdmin": "Администратора?",
+    "App.Menu.Portfolio": "Портфель",
+    "App.MorBargigBrand": "Бренд «Мать Баргиг»",
+    "App.Language.linkedin": "Линкерин",
+    "App.Language.HebPDF": "Иврит",
+    "App.Language.EngPDF": "Английский",
+    "App.IframeNotSupported": "Похоже, что ваш веб-браузер не поддерживает iframes."
+}

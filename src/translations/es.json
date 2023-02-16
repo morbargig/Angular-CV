@@ -1,0 +1,18 @@
+{
+    "App.UploadImage": "Subir archivo",
+    "App.CVTile": "Mor Bargig CV",
+    "App.Menu": "Menú",
+    "App.Menu.Pdf": "PDF",
+    "App.Menu.MyWebSite": "Mi sitio web",
+    "App.Menu.GitHub": "GitHub",
+    "App.Menu.LinkedIn": "LinkedIn (en inglés)",
+    "App.Menu.Contact": "Contacto",
+    "App.Menu.Email": "Correo electrónico",
+    "App.Menu.IsAdmin": "Admin?",
+    "App.Menu.Portfolio": "Cartera",
+    "App.MorBargigBrand": "Marca Mor Bargig",
+    "App.Language.linkedin": "Linkedin",
+    "App.Language.HebPDF": "Hebreo",
+    "App.Language.EngPDF": "Inglés",
+    "App.IframeNotSupported": "Parece que su navegador web no admite iframes."
+}

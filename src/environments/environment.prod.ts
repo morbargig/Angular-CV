@@ -13,6 +13,6 @@ export const environment = {
   },
   production: true,
   defaultLanguage: 'en-US',
-  supportedLanguages: ['en-US', 'he-IL'],
+  supportedLanguages: ['en-US', 'he-IL' , 'es','fr','ru'],
   firebaseConfig,
 };

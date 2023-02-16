@@ -1,0 +1,18 @@
+{
+    "App.UploadImage": "Télécharger un fichier",
+    "App.CVTile": "CV de Mor Bargig",
+    "App.Menu": "Menu",
+    "App.Menu.Pdf": "PDF",
+    "App.Menu.MyWebSite": "Mon site Web",
+    "App.Menu.GitHub": "GitHub",
+    "App.Menu.LinkedIn": "LinkedIn (en anglais)",
+    "App.Menu.Contact": "Contact",
+    "App.Menu.Email": "Messagerie électronique",
+    "App.Menu.IsAdmin": "Admin?",
+    "App.Menu.Portfolio": "Portefeuille",
+    "App.MorBargigBrand": "Marque Mor Bargig",
+    "App.Language.linkedin": "Linkedin",
+    "App.Language.HebPDF": "Hébreu",
+    "App.Language.EngPDF": "Anglais",
+    "App.IframeNotSupported": "Il semble que votre navigateur Web ne prenne pas en charge les iframes."
+}

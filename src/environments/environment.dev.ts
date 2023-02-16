@@ -1,4 +1,4 @@
-import * as firebaseConfig from './firebaseConfig/firebaseConfig.json'
+import * as firebaseConfig from './firebaseConfig/firebaseConfig.json';
 
 export const environment = {
   firebase: {
@@ -11,8 +11,8 @@ export const environment = {
     authDomain: 'morbargig-a81d2.firebaseapp.com',
     messagingSenderId: '475426301650',
   },
-    production: false,
-    defaultLanguage: 'en-US',
-    supportedLanguages: ['en-US', 'he-IL'],
-    firebaseConfig,
+  production: false,
+  defaultLanguage: 'en-US',
+  supportedLanguages: ['en-US', 'he-IL', 'es', 'fr', 'ru'],
+  firebaseConfig,
 };
