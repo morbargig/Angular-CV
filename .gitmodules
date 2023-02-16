@@ -1,0 +1,3 @@
+[submodule "firebase config"]
+	path = src/environments/firebaseConfig
+	url = https://github.com/morbargig/firebase-config.git
