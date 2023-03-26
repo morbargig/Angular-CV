@@ -109,6 +109,7 @@ export class I18nService {
    */
   private init(defaultLanguage: string, supportedLanguages: string[]) {
     this.defaultLanguage = defaultLanguage;
+    this.document.documentElement.lang = defaultLanguage; 
     this.supportedLanguages = [...supportedLanguages /** , 'none' */];
     this.translateService.addLangs(this.supportedLanguages);
     this.translateService.setDefaultLang(this.defaultLanguage);
