@@ -58,5 +58,6 @@ export class WindowsSizeHandleService extends BaseComponent implements OnInit {
 
   constructor(@Inject(DOCUMENT) private document: Document) {
     super();
+    this.setIsMobile();
   }
 }

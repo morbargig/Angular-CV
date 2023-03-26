@@ -1,3 +1,6 @@
 {
-    "makefile.extensionOutputFolder": "./.vscode"
+    "makefile.extensionOutputFolder": "./.vscode",
+    "i18n-ally.localesPaths": [
+        "src/app/i18n"
+    ]
 }

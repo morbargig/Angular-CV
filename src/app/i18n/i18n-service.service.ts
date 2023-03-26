@@ -34,46 +34,29 @@ export class I18nService {
   private langChangeSubscription!: Subscription;
 
   public setTranslation(lang: string = localStorage.getItem(languageKey)) {
-    const fixLang: keyof typeof languageEnum = lang as any;
-    // switch (fixLang) {
-    //   // case 'en-US': {
-    //   //   lazyLanguagesDi?.[fixLang].then((data) => {
-    //   //     this.translateService.setTranslation(lang, data);
-    //   //   });
-    //   //   break;
-    //   // }
-    //   // case 'he-IL':
-    //   //   lazyLanguagesDi?.[fixLang].then((data) => {
-    //   //     this.translateService.setTranslation(lang, data);
-    //   //   });
-    //   //   break;
-    //   // case 'none':
-    //   //   this.translateService.setTranslation('', {});
-    //   default: {
-    //     debugger
-    //     lazyLanguagesDic?.[fixLang].then((data) => {
-    //       this.translateService.setTranslation(lang, data?.default || data);
-    //     });
-    //     break;
-    //   }
-    // }
-    if (
-      fixLang &&
-      !(['en-US', 'he-IL'] as (keyof typeof languageEnum)[])?.includes(fixLang)
-    ) {
-      lazyLanguagesDic?.[fixLang].then((data) => {
-        this.translateService.setTranslation(fixLang, data?.default || data);
+    const fixTypeLang: keyof typeof languageEnum = lang as any;
+
+    // const fixLang = (['en-US', 'he-IL'] as (keyof typeof languageEnum)[])?.find(
+    //   (x) => x?.includes(fixTypeLang)
+    // );
+    const fixLang = (
+      ['en-US', 'he-IL'] as (keyof typeof languageEnum)[]
+    )?.includes(fixTypeLang);
+    if (!fixLang) {
+      lazyLanguagesDic?.[fixTypeLang]?.then((data) => {
+        this.translateService.setTranslation(
+          fixTypeLang,
+          data?.default || data
+        );
       });
     }
-    {
-      switch (fixLang) {
-        case 'he-IL':
-          this.translateService.setTranslation(fixLang, heIL);
-          break;
-        default: {
-          this.translateService.setTranslation('en-US', enUS);
-          break;
-        }
+    switch (fixTypeLang) {
+      case 'he-IL':
+        this.translateService.setTranslation(fixTypeLang, heIL);
+        break;
+      default: {
+        this.translateService.setTranslation('en-US', enUS);
+        break;
       }
     }
     this.handleRtl();
@@ -109,7 +92,7 @@ export class I18nService {
    */
   private init(defaultLanguage: string, supportedLanguages: string[]) {
     this.defaultLanguage = defaultLanguage;
-    this.document.documentElement.lang = defaultLanguage; 
+    this.document.documentElement.lang = defaultLanguage;
     this.supportedLanguages = [...supportedLanguages /** , 'none' */];
     this.translateService.addLangs(this.supportedLanguages);
     this.translateService.setDefaultLang(this.defaultLanguage);
