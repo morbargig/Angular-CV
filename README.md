@@ -1,4 +1,4 @@
-## [Mor Bargig CV](https://mor-bargig-cv.herokuapp.com)
+## [Mor Bargig CV](https://morbargig.github.io/Angular-CV/)
 
 web site for your Resume, so you can allway send the some CV link and your CV allways be up to date,
 and you can update them every time from the internet in easy way.
