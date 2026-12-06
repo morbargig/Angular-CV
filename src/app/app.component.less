@@ -1,159 +1,33 @@
-@import "./style/variables.less";
-
-
-:host {
-  background: linear-gradient(60deg, #ffffff00, #000000);
-
-}
-
-
-:host {
-  overflow: hidden;
-  position: relative;
-}
-
-
-
-.app-bg {
-  opacity: .6;
-  position: absolute;
-  background: url('../assets/smallMorBargigSig.png');
-  background-position: center;
-  background-size: 0.3125rem;
-  height: 100% !important;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: auto;
-}
-
-.app-content {
-  position: relative;
-}
-
-.header-background {
-  &.desktop {
-    display: flex;
-    flex-wrap: wrap;
-
-    >* {
-      max-width: 33.333333%;
-      flex: 0 0 33.333333%;
-    }
-  }
-}
-
-.text-to-center {
-  text-align: center
-}
-
-.topnav {
-  width: 100%;
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  overflow: hidden;
-  background-color: #333;
-  position: relative;
-}
-
-.topnav a {
-  color: white;
-  text-decoration: none;
-}
-
-.topnav a.Admin {
-  background-color: black
-}
-
-.topnav a:hover {
-  background-color: #ddd;
-}
-
-#myLinks {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-}
-
-
-.active {
-  background-color: #4CAF50;
-  color: white;
-}
-
-button {
-  background-color: #4CAF50;
-  /* Green */
-  border: none;
-  color: white;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  cursor: pointer;
-  -webkit-transition-duration: 0.4s;
-  /* Safari */
-  transition-duration: 0.4s;
-}
-
-
-button:hover {
-  box-shadow: 0 0.75rem 1rem 0 rgba(0, 0, 0, 0.24), 0 1.0625rem 3.125rem 0 rgba(0, 0, 0, 0.19);
-}
-
-.disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-@media @Mobile {
-  button {
-    font-size: 0.5rem;
-    padding: 0.4rem 1rem;
-    margin: 0.25rem 0.125rem;
-  }
-
-  .topnav {
-    a {
-      padding: 0.25rem 0.3rem;
-      font-size: 0.55rem;
-    }
-
-    button {
-      font-size: 0.55rem;
-    }
-  }
-
-  .app-bg {
-    background-size: 0.3125rem;
-  }
-}
-
-@media @Desktop {
-  button {
-    font-size: 2rem;
-    padding: 1rem 2.25rem;
-    margin: 0.5rem 0.25rem;
-  }
-
-  .topnav {
-    a {
-      padding: 1rem 1.25rem;
-      font-size: 2rem;
-    }
-  }
-
-  .cv-title {
-    font-size: 3.25rem;
-  }
-
-  .app-bg {
-    background-size: 0.6rem;
-  }
-}
-
-#pdf {
-  width: 100% !important;
-}
+:host { display: block; }
+.shell { max-width: 1200px; padding: 0 48px; margin: auto; }
+.site-header { display: flex; align-items: center; justify-content: space-between; min-height: 112px; border-bottom: 1px solid #e1e5eb; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 650; }
+.monogram { font-size: 28px; letter-spacing: -2px; } .monogram span, h1 span, h2 span { color: #4264df; }
+.brand small { display: block; font-size: 11px; font-weight: 400; color: #77808e; margin-top: 5px; }
+nav { display: flex; gap: 28px; align-items: center; font-size: 13px; } nav a:hover, .text-link:hover, footer a:hover { color: #4264df; }
+.contact-link { border: 1px solid #d8dee8; padding: 12px 17px; border-radius: 7px; } .contact-link span { margin-left: 15px; }
+.menu-toggle { display: none; }
+.intro { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 64px; padding: 76px 0 84px; }
+.eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #77808e; margin: 0 0 22px; display: flex; align-items: center; gap: 9px; }
+.eyebrow > span { width: 6px; height: 6px; border-radius: 50%; background: #4264df; }
+h1 { font-size: clamp(44px, 5.4vw, 68px); font-weight: 650; letter-spacing: -3px; line-height: 1.08; margin: 0 0 24px; }
+.intro-copy { max-width: 390px; font-size: 15px; line-height: 1.8; color: #737c8b; margin-bottom: 25px; }
+.text-link { font-size: 13px; font-weight: 600; } .text-link span { margin-left: 20px; }
+.portrait-wrap { max-width: 325px; justify-self: end; width: 100%; transform: rotate(3deg); }
+.portrait { background: #e8ebf2; border-radius: 16px; overflow: hidden; aspect-ratio: 1; border: 7px solid #fff; box-shadow: 0 12px 35px #20345b0c; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+.portrait-caption { display: flex; justify-content: space-between; margin: 16px 6px 0; font-size: 11px; color: #77808e; } .portrait-caption span:first-child { color: #263246; font-weight: 600; }
+.resume-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; } .resume-heading .eyebrow { margin-bottom: 12px; }
+h2 { margin: 0; font-size: 34px; letter-spacing: -1.3px; font-weight: 600; } .document-label { font-size: 9px; letter-spacing: 1.5px; color: #8992a1; }
+.resume { padding-bottom: 64px; } .document-toolbar { border: 1px solid #dfe4ed; border-radius: 12px 12px 0 0; background: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.language-picker { display: flex; padding: 4px; background: #f2f4f8; border-radius: 7px; gap: 3px; }
+.language-picker button { border: 0; border-radius: 5px; background: transparent; padding: 9px 17px; font-size: 12px; color: #737c8b; }
+.language-picker button.selected { color: #3558cf; background: #fff; box-shadow: 0 1px 5px #243e6220; } .open-pdf { font-size: 12px; font-weight: 600; color: #4264df; }
+.document-view { background: #edf0f5; border: 1px solid #dfe4ed; border-top: 0; border-radius: 0 0 12px 12px; overflow: hidden; }
+iframe { display: block; border: 0; height: 780px; height: clamp(480px, 80vh, 960px); }
+.document-state { text-align: center; min-height: 400px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 24px; } .document-state h3 { font-size: 20px; font-weight: 600; margin: 20px 0 0; } .document-state p { color: #737c8b; font-size: 14px; max-width: 380px; line-height: 1.7; } .document-state a { color: #4264df; font-size: 13px; margin-top: 12px; } .file-icon { padding: 14px 20px; font-size: 24px; color: #4264df; border-radius: 10px; background: #fff; } .loading-dot { width: 20px; height: 20px; border: 2px solid #c8d1e8; border-top-color: #4264df; border-radius: 50%; animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+.viewer-help { text-align: center; font-size: 12px; color: #687386; padding: 0 15px; line-height: 1.7; } .viewer-help a { color: #3558cf; }
+.contact { border-top: 1px solid #dfe4ed; border-bottom: 1px solid #dfe4ed; display: flex; justify-content: space-between; align-items: center; padding: 44px 0; gap: 24px; } .contact .eyebrow { margin-bottom: 16px; } .contact h2 { font-size: 30px; line-height: 1.2; } .contact > a { color: #fff; background: #4264df; border-radius: 8px; padding: 16px 22px; font-size: 13px; } .contact > a:hover { background: #304fc5; } .contact > a span { margin-left: 38px; }
+footer { display: flex; justify-content: space-between; padding: 28px 0; font-size: 11px; color: #8992a1; } footer div { display: flex; gap: 22px; align-items: center; } footer button { background: none; border: 0; color: #8992a1; font-size: 11px; padding: 4px; } .error-notice { color: #a63434; font-size: 13px; }
+@media (max-width: 700px) { .shell { padding: 0 22px; } .site-header { min-height: 86px; flex-wrap: wrap; gap: 0; } .menu-toggle { display: block; background: #fff; border: 1px solid #d8dee8; border-radius: 6px; padding: 10px 14px; font-size: 12px; } nav { display: none; width: 100%; padding: 15px 0 22px; flex-wrap: wrap; gap: 20px; } nav.open { display: flex; } .intro { grid-template-columns: 1fr; padding: 44px 0 52px; gap: 36px; } h1 { letter-spacing: -2px; } .portrait-wrap { justify-self: center; max-width: 260px; } .resume-heading { margin-bottom: 20px; } .document-label { display: none; } .document-toolbar { padding: 12px; flex-wrap: wrap; } .language-picker button { padding: 10px 13px; } .open-pdf { padding: 8px 4px; } .contact { align-items: flex-start; flex-direction: column; padding: 34px 0; } .contact h2 { font-size: 28px; } .resume { padding-bottom: 36px; } }
+@media (prefers-reduced-motion: reduce) { .loading-dot { animation: none; } }

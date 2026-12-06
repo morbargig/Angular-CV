@@ -16,7 +16,7 @@ import { FIREBASE_OPTIONS } from '@angular/fire/compat';
   imports: [
     BrowserModule,
     TranslateModule.forRoot(),
-    provideFirebaseApp(() => initializeApp(environment.firebaseConfig as any)),
+    provideFirebaseApp(() => initializeApp(environment.firebase)),
     provideFirestore(() => getFirestore()),
     provideAuth(() => getAuth()),
     provideDatabase(() => getDatabase()),
@@ -25,7 +25,7 @@ import { FIREBASE_OPTIONS } from '@angular/fire/compat';
   providers: [
     TranslateStore,
     TranslateService,
-    { provide: FIREBASE_OPTIONS, useValue: environment.firebaseConfig },
+    { provide: FIREBASE_OPTIONS, useValue: environment.firebase },
   ],
   bootstrap: [AppComponent],
 })

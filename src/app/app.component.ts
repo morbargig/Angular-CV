@@ -2,8 +2,6 @@ import {
   Component,
   OnDestroy,
   OnInit,
-  ViewChild,
-  ElementRef,
   Inject,
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -17,25 +15,26 @@ import { BaseComponent } from './core/base/base.component';
 import { GoogleAuthProvider, User } from 'firebase/auth';
 import { DOCUMENT } from '@angular/common';
 
-enum languageTypeEnum {
-  EngPDF = 1,
-  linkedin = 1,
-  HebPDF = 2,
-}
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.less'],
 })
 export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
+  readonly currentYear = new Date().getFullYear();
   pdf: Pdf;
-  openMenu: boolean = false;
-  changePdf: boolean = false;
-  fileUrl: any = undefined;
-  uploadedImage: any = undefined;
-  url: any =
-    'https://firebasestorage.googleapis.com/v0/b/morbargig-a81d2.appspot.com/o/CV%2Fno-photo-available.png?alt=media&token=27b382af-7a35-4551-ade9-5edb5271df6b';
-  buttonsText: { name: string }[] = [
+  private pdfRequest = 0;
+  selectedLanguage: keyof Omit<Pdf, 'language'> = 'EngPDF';
+  loading = true;
+  errorMessage = '';
+  pdfHref = '';
+
+  get hasPdf(): boolean { return !!this.pdfHref; }
+  openMenu = false;
+  fileUrl: string;
+  uploadedImage: File;
+  url: any;
+  buttonsText: { name: keyof Omit<Pdf, 'language'> }[] = [
     { name: 'EngPDF' },
     { name: 'HebPDF' },
     { name: 'linkedin' },
@@ -43,24 +42,6 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
 
   public get isAdmin(): boolean {
     return this?.user?.email === 'morbargig@gmail.com';
-  }
-
-  @ViewChild('headerView', { static: false })
-  headerView?: ElementRef<HTMLDivElement>;
-  viewHeight: number;
-
-  get pdfViewHeight() {
-    return (
-      this.document.defaultView.screen.availHeight -
-      (this.headerView?.nativeElement?.offsetHeight || 0) -
-      this.topToolbarHeight
-    );
-  }
-  get topToolbarHeight() {
-    // if (this.isMobile) {
-    //   return 0;
-    // }
-    return 0;
   }
 
   private user: User;
@@ -76,7 +57,7 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
   ) {
     super();
     this.windowsSizeHandleService?.ngOnInit();
-    this.safeUrl(this.url);
+
     this.auth.user
       ?.pipe(takeUntil(this.destroyed))
       .subscribe((user) => (this.user = user));
@@ -91,19 +72,18 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    // if (this.headerView?.nativeElement?.onchange) {
-    //   this.headerView.nativeElement.onchange = (ev: Event) => {
-    //     this.cd.detectChanges();
-    //   };
-    // }
-    this.PdfApi.getPdf
-      .valueChanges()
-      ?.pipe(takeUntil(this.destroyed))
-      .subscribe((data) => {
-        this.pdf = data;
-        // this.i18nService.language =
-        //   languageEnum?.[languageTypeEnum?.[this.pdf.language]];
-        this.safeUrl(this.pdf[this.pdf.language]);
+    this.PdfApi.getPdf.valueChanges()
+      .pipe(takeUntil(this.destroyed))
+      .subscribe({
+        next: (data) => {
+          this.pdf = data;
+          this.loading = false;
+          this.getPDF(this.selectedLanguage);
+        },
+        error: () => {
+          this.loading = false;
+          this.errorMessage = 'The resume could not be loaded. Please try again later or contact me directly.';
+        },
       });
   }
 
@@ -113,6 +93,10 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
 
   handleImage = (e: Event) => {
     const image: File = ((e?.target as any)?.files as File[])?.[0];
+    if (image && image.type !== 'application/pdf') {
+      this.errorMessage = 'Please choose a PDF file.';
+      return;
+    }
     this.uploadedImage = image;
     if (!!image) {
       this.handleUpload();
@@ -126,7 +110,7 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
       .then((url) => {
         this.fileUrl = url;
         this.updatePdf();
-      });
+      }).catch(() => this.errorMessage = 'The upload failed. Please try again.');
   };
 
   login = () => this.auth.signInWithPopup(new GoogleAuthProvider());
@@ -136,26 +120,41 @@ export class AppComponent extends BaseComponent implements OnInit, OnDestroy {
   adminLogin = () => this.logout()?.then(() => this.login());
 
   updatePdf() {
-    const language = this.pdf.language;
+    const language = this.selectedLanguage;
     const pdf = this.fileUrl;
     const upDate = {
       ...this.pdf,
       [language]: pdf,
       language: language,
     };
-    const fileToDeleteUrl = this.pdf?.[language];
-    !!fileToDeleteUrl &&
-      this.PdfApi.deletePdf(fileToDeleteUrl)
-        ?.toPromise()
-        ?.then((res) => !!res && this.PdfApi.updatePdf(upDate));
+    this.PdfApi.updatePdf(upDate).pipe(takeUntil(this.destroyed)).subscribe({
+      error: () => this.errorMessage = 'The upload could not be saved. Please try again.',
+    });
   }
 
-  getPDF(name: any) {
-    const upDate = {
-      language: name,
-    };
-    this.PdfApi.updatePdf(upDate);
-    // this.i18nService.language = languageEnum?.[languageTypeEnum?.[name]];
+  async getPDF(name: keyof Omit<Pdf, 'language'>) {
+    this.selectedLanguage = name;
+    const request = ++this.pdfRequest;
+    this.pdfHref = '';
+    this.errorMessage = '';
+    this.loading = !!this.pdf?.[name];
+    const candidate = this.pdf?.[name];
+    if (candidate) {
+      try {
+        const parsed = new URL(candidate);
+        if (parsed.protocol === 'https:') {
+          const response = await fetch(parsed.href, { method: 'HEAD', signal: AbortSignal.timeout(15000) });
+          if (request !== this.pdfRequest) return;
+          if (!response.ok) throw new Error('Document unavailable');
+          this.pdfHref = parsed.href;
+          this.safeUrl(this.pdfHref);
+        }
+      } catch {
+        if (request !== this.pdfRequest) return;
+        this.errorMessage = 'The resume host is currently unavailable. Please contact me for a copy.';
+      }
+    }
+    if (request === this.pdfRequest) this.loading = false;
   }
 
   ngOnDestroy() {

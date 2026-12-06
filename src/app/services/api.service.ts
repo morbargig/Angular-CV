@@ -5,7 +5,6 @@ import {
   AngularFireObject,
 } from '@angular/fire/compat/database';
 import { from, Observable } from 'rxjs';
-import { switchMap, finalize } from 'rxjs/operators';
 
 export interface Pdf {
   HebPDF?: string;
@@ -56,9 +55,6 @@ export class ApiService {
     const name = `CV/${this.username}/` + uploadedImageName;
     const fileRef = this.storage.ref(name);
     const task = this.storage.upload(name, uploadedImage);
-    return task.snapshotChanges().pipe(
-      finalize(null),
-      switchMap(() => fileRef.getDownloadURL())
-    );
+    return from(task.then(() => fileRef.getDownloadURL().toPromise()));
   };
 }
