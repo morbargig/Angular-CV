@@ -23,3 +23,14 @@ iframe { display: block; border: 0; height: 1100px; height: max(780px, calc(100d
 .viewer-help { text-align: center; font-size: 12px; color: #687386; padding: 4px 12px; line-height: 1.7; } .viewer-help a { color: #3558cf; }
 footer { display: flex; justify-content: space-between; border-top: 1px solid #dfe4ed; padding: 24px 0; margin-top: 26px; font-size: 11px; color: #687386; } footer div { display: flex; gap: 22px; }
 @media (max-width: 700px) { .shell { padding: 0 16px; } .site-header { min-height: 76px; flex-wrap: wrap; gap: 0; } .menu-toggle { display: block; background: #fff; border: 1px solid #d8dee8; border-radius: 6px; padding: 10px 14px; font-size: 12px; } nav { display: none; width: 100%; padding: 15px 0 20px; gap: 20px; } nav.open { display: flex; } .cv-intro { flex-wrap: wrap; gap: 14px; padding: 24px 0; } .avatar { width: 66px; height: 66px; border-radius: 12px; } .eyebrow { font-size: 8px; letter-spacing: .7px; } h1 { font-size: 26px; letter-spacing: -.9px; } .role { font-size: 12px; } .primary-button { width: 100%; justify-content: space-between; padding: 13px 16px; } .document-toolbar { padding: 14px 12px; } .document-label { display: none; } .open-pdf { font-size: 11px; } iframe { height: 82dvh; min-height: 550px; } footer { gap: 16px; flex-wrap: wrap; } }
+
+.cv-management { border-top: 1px solid #dfe4ed; margin-top: 26px; padding-top: 18px; }
+.cv-management summary { width: fit-content; cursor: pointer; color: #687386; font-size: 12px; padding: 8px 0; }
+.cv-management summary:focus-visible { outline: 3px solid #255ce3; outline-offset: 4px; }
+.management-content { margin-top: 12px; padding: 22px; background: #fff; border: 1px solid #dfe4ed; border-radius: 10px; max-width: 680px; }
+.management-content h2 { font-size: 17px; }
+.management-content p { color: #526078; font-size: 13px; line-height: 1.8; }
+.management-content strong { color: #263246; overflow-wrap: anywhere; }
+.management-content .primary-button { margin: 6px 0; }
+.management-content .management-note { font-size: 12px; }
+.deployment-link { font-size: 12px; color: #3558cf; }
