@@ -30,8 +30,10 @@ fallback until an English PDF is uploaded.
 7. Verify anonymous reads succeed, anonymous and non-owner writes are denied,
    and the verified owner can upload all three versions. Do not test writes
    against existing PDFs with fixture data.
-8. Publish the production build to the existing gh-pages branch. Hash routing
-   lets admin links work on GitHub Pages without a server rewrite.
+8. Push the tested frontend to `master`. The CI and Pages workflow runs client
+   tests, Database emulator tests, and the production build before publishing.
+   GitHub Pages must use GitHub Actions as its source. Hash routing lets admin
+   links work without a server rewrite. This workflow does not deploy Firebase rules.
 
 ## Local verification
 

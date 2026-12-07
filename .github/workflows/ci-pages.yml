@@ -1,0 +1,96 @@
+name: CI and Pages
+
+on:
+  push:
+    branches: [master, 'codex/**']
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+jobs:
+  verify:
+    name: Test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Set up Java for Firebase emulator
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install locked dependencies
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Test client authorization and PDF loading
+        run: npm run test:admin
+      - name: Test server-side Firebase rules
+        run: npm run test:rules
+      - name: Build production CV
+        run: npm run build.prod
+      - name: Stamp deployment revision
+        run: node -e "require('node:fs').writeFileSync('dist/ng-cv/deployment.json', JSON.stringify({commit:process.env.GITHUB_SHA}) + '\n')"
+      - name: Configure Pages
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Upload verified site
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: dist/ng-cv
+
+  deploy:
+    name: Deploy GitHub Pages
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish verified site
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - name: Verify live deployment revision
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          node --input-type=module <<'JS'
+          const url = new URL('deployment.json', process.env.SITE_URL);
+          for (let attempt = 0; attempt < 12; attempt++) {
+            try {
+              url.searchParams.set('revision', `${process.env.GITHUB_SHA}-${attempt}`);
+              const response = await fetch(url, { signal: AbortSignal.timeout(10000), cache: 'no-store' });
+              if (!response.ok) throw new Error(`HTTP ${response.status}`);
+              const deployed = await response.json();
+              if (deployed.commit !== process.env.GITHUB_SHA) throw new Error('CDN still serving an earlier revision');
+              console.log(`Verified live revision ${deployed.commit}`);
+              process.exit(0);
+            } catch (error) {
+              console.log(`Attempt ${attempt + 1}: ${error.message}`);
+              await new Promise(resolve => setTimeout(resolve, 5000));
+            }
+          }
+          throw new Error('The expected deployment revision was not served by the live site');
+          JS
