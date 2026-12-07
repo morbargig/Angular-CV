@@ -51,3 +51,7 @@ Thumbs.db
 .firebase
 *-debug.log
 .runtimeconfig.json
+
+# Local Firebase rule backups and merged deployment file
+database.rules.generated.json
+work/

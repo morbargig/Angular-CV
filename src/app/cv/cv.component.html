@@ -1,0 +1,16 @@
+  <main>
+    <section class="cv-intro" aria-labelledby="page-title">
+      <img class="avatar" src="assets/profile.jpeg" alt="Mor Bargig" width="88" height="88">
+      <div class="intro-details"><p class="eyebrow">EXPERIENCE · SKILLS · EDUCATION</p><h1 id="page-title">Mor Bargig<span> / CV</span></h1><p class="role">Full-Stack & DevOps Engineer</p></div>
+      <a *ngIf="pdfHref" class="primary-button" [href]="pdfHref" target="_blank" rel="noopener noreferrer">Open CV <span>↗</span></a>
+    </section>
+    <div class="version-tabs" role="group" aria-label="CV version"><button *ngFor="let version of versions" type="button" [attr.aria-pressed]="selected === version.id" [class.selected]="selected === version.id" (click)="select(version.id)">{{ version.label }}</button></div>
+    <p *ngIf="loading" role="status" class="viewer-help">Loading CV versions…</p>
+    <p *ngIf="loadError" role="status" class="viewer-help">Saved CV versions could not be loaded. The portfolio copy is still available.</p>
+    <section class="resume" id="resume" aria-labelledby="resume-title" tabindex="-1">
+      <div class="document-toolbar"><div><h2 id="resume-title">Curriculum vitae</h2><span class="document-label">PDF DOCUMENT</span></div><a *ngIf="pdfHref" class="open-pdf" [href]="pdfHref" target="_blank" rel="noopener noreferrer">View full screen ↗</a></div>
+      <div *ngIf="pdfHref; else unavailable" class="document-view"><iframe [src]="url" title="Mor Bargig curriculum vitae" width="100%"><p><a [href]="pdfHref">Open Mor Bargig’s CV</a></p></iframe></div>
+      <ng-template #unavailable><div class="empty-version"><h3>{{ selectedLabel }} PDF</h3><p>This version has not been uploaded yet.</p><a routerLink="/admin">Owner sign-in ↗</a></div></ng-template>
+      <p *ngIf="pdfHref" class="viewer-help">PDF not displaying in your browser? <a [href]="pdfHref" target="_blank" rel="noopener noreferrer">Open the CV directly ↗</a></p>
+    </section>
+  </main>

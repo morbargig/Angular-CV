@@ -19,7 +19,8 @@
     "noServer": "set HTTPS=true&&ng serve",
     "server": "node server",
     "clean": "rm -rf .angular dist node_modules package-lock.json",
-    "herokuPush": "git add .&&git commit -m \"automatic commit\"&&git push heroku master"
+    "herokuPush": "git add .&&git commit -m \"automatic commit\"&&git push heroku master",
+    "test:admin": "node --test tests/admin.test.cjs"
   },
   "private": true,
   "dependencies": {

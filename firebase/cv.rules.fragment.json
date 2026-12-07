@@ -1,0 +1,25 @@
+{
+  "publicCv": {
+    "v1": {
+      "files": {
+        ".read": true,
+        "$version": {
+          ".write": "auth != null && auth.token.email == 'morbargig@gmail.com' && auth.token.email_verified == true && auth.token.firebase.sign_in_provider == 'google.com' && newData.exists()",
+          ".validate": "($version == 'english' || $version == 'hebrew' || $version == 'linkedin') && newData.hasChildren(['name', 'content', 'updatedAt'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+          },
+          "content": {
+            ".validate": "newData.isString() && newData.val().length <= 6990508 && newData.val().beginsWith('JVBERi0')"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

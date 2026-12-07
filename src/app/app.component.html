@@ -1,7 +1,7 @@
 <div class="shell">
-  <a class="skip-link" href="#resume">Skip to CV</a>
+  <a class="skip-link" routerLink="/" fragment="resume">Skip to CV</a>
   <header class="site-header">
-    <a class="brand" href="https://morbargig.github.io/" aria-label="Mor Bargig portfolio"><span class="monogram">MB<span>.</span></span><span>Mor Bargig<small>Curriculum vitae</small></span></a>
+    <a class="brand" routerLink="/" aria-label="Mor Bargig CV"><span class="monogram">MB<span>.</span></span><span>Mor Bargig<small>Curriculum vitae</small></span></a>
     <button class="menu-toggle" type="button" (click)="openMenu = !openMenu" [attr.aria-expanded]="openMenu" aria-controls="navigation">{{ openMenu ? 'Close menu' : 'Menu' }}</button>
     <nav id="navigation" aria-label="Main navigation" [class.open]="openMenu">
       <a href="https://github.com/morbargig" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -9,27 +9,6 @@
       <a class="contact-link" href="mailto:mobargig@gmail.com">Contact me ↗</a>
     </nav>
   </header>
-  <main>
-    <section class="cv-intro" aria-labelledby="page-title">
-      <img class="avatar" src="assets/profile.jpeg" alt="Mor Bargig" width="88" height="88">
-      <div class="intro-details"><p class="eyebrow">EXPERIENCE · SKILLS · EDUCATION</p><h1 id="page-title">Mor Bargig<span> / CV</span></h1><p class="role">Full-Stack & DevOps Engineer</p></div>
-      <a class="primary-button" [href]="pdfHref" target="_blank" rel="noopener noreferrer">Open CV <span>↗</span></a>
-    </section>
-    <section class="resume" id="resume" aria-labelledby="resume-title" tabindex="-1">
-      <div class="document-toolbar"><div><h2 id="resume-title">Curriculum vitae</h2><span class="document-label">PDF DOCUMENT</span></div><a class="open-pdf" [href]="pdfHref" target="_blank" rel="noopener noreferrer">View full screen ↗</a></div>
-      <div class="document-view"><iframe [src]="url" title="Mor Bargig curriculum vitae" width="100%"><p><a [href]="pdfHref">Open Mor Bargig’s CV</a></p></iframe></div>
-      <p class="viewer-help">PDF not displaying in your browser? <a [href]="pdfHref" target="_blank" rel="noopener noreferrer">Open the CV directly ↗</a></p>
-    </section>
-  </main>
-  <details class="cv-management">
-    <summary>Update CV</summary>
-    <div class="management-content">
-      <h2>Replace the public CV</h2>
-      <p>Sign in to GitHub with an account that can edit this portfolio. Rename your new PDF to <strong>Mor Bargig CV.pdf</strong>, upload it to the existing images folder, and commit the replacement.</p>
-      <a class="primary-button" href="https://github.com/morbargig/morbargig.github.io/upload/master/images" target="_blank" rel="noopener noreferrer">Replace PDF on GitHub <span>↗</span></a>
-      <p class="management-note">The new PDF becomes public after GitHub Pages finishes deploying. This updates the CV on both this page and the portfolio. If you still see the previous file, refresh after a few minutes.</p>
-      <a class="deployment-link" href="https://github.com/morbargig/morbargig.github.io/actions" target="_blank" rel="noopener noreferrer">Check deployment status ↗</a>
-    </div>
-  </details>
-  <footer><span>© {{ currentYear }} Mor Bargig</span><div><a href="mailto:mobargig@gmail.com">Email ↗</a><a href="tel:+972528612379">Call ↗</a><a href="https://morbargig.github.io/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></div></footer>
+  <router-outlet></router-outlet>
+  <footer><span>© {{ currentYear }} Mor Bargig</span><div><a routerLink="/admin">Admin</a><a href="mailto:mobargig@gmail.com">Email ↗</a><a href="tel:+972528612379">Call ↗</a><a href="https://morbargig.github.io/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></div></footer>
 </div>
