@@ -33,6 +33,44 @@ fallback until an English PDF is uploaded.
 8. Publish the production build to the existing gh-pages branch. Hash routing
    lets admin links work on GitHub Pages without a server rewrite.
 
-`node --test tests/admin.test.cjs` checks client owner policy, PDF validation, and
-safe rule merging. These are not a substitute for deployed-rule/emulator tests.
-The Firebase emulator needs Java, which is not installed in this workspace.
+## Local verification
+
+Install dependencies with `npm install --legacy-peer-deps` (the existing legacy
+codelyzer peer dependency requires this). Run `npm run test:admin` for policy,
+route guard, token change, public loading race/cache, and rule merge tests.
+Run `npm run test:rules` with Java 21+ available on PATH for actual Firebase
+Database emulator tests. This uses only the `demo-angular-cv` project and an
+isolated emulator configuration; it cannot deploy rules to production.
+The emulator tests load the production fragment via the same merge function,
+verify three independent owner uploads/replacements and public reads, deny
+anonymous/non-owner/unverified/non-Google writes, and check deletion, schema,
+base64 and exact decoded 5 MiB boundaries. Emulator claims are simulated;
+these tests do not prove real Google sign-in or production rule deployment.
+
+## Storage decision
+
+Realtime Database is retained as a temporary workaround for the closed Storage
+billing account. Three full 5 MiB PDFs occupy about 20 MiB as base64 (33% overhead).
+Each visitor now downloads only the selected version, with further selections
+cached for that page visit. Reloading fetches the latest server copy. The editor
+still reads all slots when opened. Database download quotas apply to every read;
+this is unsuitable as a general document store or for heavy traffic. PDFs served
+as blobs also lack normal HTTP range requests and CDN file caching.
+
+Prefer Cloud Storage (or another object store) with owner-only writes and public
+reads for durable hosting, retaining only metadata in the database. Reopening
+billing or selecting a different provider requires an account/billing decision;
+this patch does not change billing, migrate existing files, or enable Storage.
+Header/base64 checks are format screening, not PDF parsing or malware scanning.
+
+The merge script refuses overlapping exact or wildcard write grants that could
+bypass the owner policy. It preserves unrelated branches; deployment must use an
+export of the current production rules, never the emulator deny-all fixture.
+
+## Verification status
+
+Local production build, client tests, and Database emulator tests pass. Real
+Google owner sign-in, production rule export/merge/deployment, owner uploads of
+all three real CVs, non-owner denial against deployed rules, and GitHub Pages
+publication/verification remain pending Firebase account access. Do not replace
+real CVs with test fixtures during production checks.

@@ -16,3 +16,15 @@ export function validatePdf(bytes: Uint8Array): void {
   if (bytes.length > PDF_LIMIT) throw new Error('Choose a PDF no larger than 5 MB.');
   if (bytes.length < 5 || String.fromCharCode(...bytes.slice(0, 5)) !== '%PDF-') throw new Error('This file is not a valid PDF.');
 }
+
+// Validate remote data before allocating a decoded copy or trusting a blob URL.
+export function decodePdfDocument(value: unknown): Uint8Array {
+  const doc = value as PdfDocument;
+  if (!doc || typeof doc.content !== 'string' || doc.content.length > 4 * Math.ceil(PDF_LIMIT / 3) ||
+      (doc.content.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(doc.content))) {
+    throw new Error('Invalid saved PDF.');
+  }
+  const bytes = Uint8Array.from(atob(doc.content), ch => ch.charCodeAt(0));
+  validatePdf(bytes);
+  return bytes;
+}

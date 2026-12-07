@@ -3,12 +3,15 @@ function mergeRules(existing, fragment) {
   const next = structuredClone(existing);
   if (!next.rules || typeof next.rules !== 'object') throw new Error('Expected an exported Firebase rules object.');
   // An inherited grant cannot be restricted by child rules. Do not pretend otherwise.
-  for (const path of [[], ['publicCv'], ['publicCv', 'v1'], ['publicCv', 'v1', 'files']]) {
-    let node = next.rules;
-    for (const key of path) node = node?.[key];
+  function check(node, path, remaining) {
     const grant = node?.['.write'];
     if (grant !== undefined && grant !== false && grant !== 'false') throw new Error(`Existing write grant at /${path.join('/')} requires review before adding owner-only rules.`);
+    if (!remaining.length || !node || typeof node !== 'object') return;
+    for (const key of Object.keys(node)) {
+      if (key === remaining[0] || key.startsWith('$') || (remaining[0] === '*' && !key.startsWith('.'))) check(node[key], [...path, key], remaining.slice(1));
+    }
   }
+  check(next.rules, [], ['publicCv', 'v1', 'files', '*']);
   const branch = fragment.publicCv.v1.files;
   next.rules.publicCv = { ...(next.rules.publicCv || {}), v1: { ...(next.rules.publicCv?.v1 || {}), files: branch } };
   return next;

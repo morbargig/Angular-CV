@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { get, getDatabase, ref, serverTimestamp, set } from 'firebase/database';
 import { Subscription } from 'rxjs';
 import { AdminAuthService } from '../auth.service';
-import { DOCUMENT_PATH, PdfDocuments, PdfVersion, PDF_VERSIONS, validatePdf } from '../../cv/pdf.model';
+import { DOCUMENT_PATH, PdfDocuments, PdfVersion, PDF_VERSIONS, PDF_LIMIT, validatePdf } from '../../cv/pdf.model';
 @Component({
   templateUrl: './editor.component.html', styleUrls: ['./editor.component.less'],
 })
@@ -30,10 +30,11 @@ export class EditorComponent implements OnInit, OnDestroy {
     if (!owner || !file || this.busy) return;
     this.busy = version; this.error = ''; this.message = '';
     try {
-      if (file.size > 5 * 1024 * 1024) throw new Error('Choose a PDF no larger than 5 MB.');
+      if (file.size > PDF_LIMIT) throw new Error('Choose a PDF no larger than 5 MB.');
       const bytes = new Uint8Array(await file.arrayBuffer()); validatePdf(bytes);
       let binary = '';
       for (let offset = 0; offset < bytes.length; offset += 32768) binary += String.fromCharCode(...bytes.subarray(offset, offset + 32768));
+      if (this.auth.owner.value?.uid !== owner.uid) throw new Error('Sign in again before publishing.');
       const doc = { name: file.name.slice(0, 200), content: btoa(binary), updatedAt: serverTimestamp() };
       await set(ref(getDatabase(this.auth.app), `${DOCUMENT_PATH}/${version}`), doc);
       this.documents[version] = { ...doc, updatedAt: Date.now() };

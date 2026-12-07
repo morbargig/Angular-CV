@@ -31,3 +31,14 @@ test('merging rules preserves unrelated data policies', () => {
 test('inherited write grants cannot silently bypass owner restrictions', () => {
  for (const rules of [{'.write':true},{'.write':'auth != null'},{publicCv:{'.write':true}},{publicCv:{v1:{'.write':true}}},{publicCv:{v1:{files:{'.write':true}}}}]) assert.throws(()=>mergeRules({rules},fragment),/requires review/);
 });
+
+test('saved PDF decoding rejects malformed and oversized data before display', () => {
+ const {decodePdfDocument} = model.exports;
+ for (const doc of [null, {}, {content:123}, {content:'JVBERi0<script>'}, {content:'aGVsbG8='}, {content:'A'.repeat(4 * Math.ceil(PDF_LIMIT / 3) + 4)}]) assert.throws(()=>decodePdfDocument(doc));
+ const bytes = Buffer.alloc(PDF_LIMIT,32); bytes.write('%PDF-1.7\n');
+ assert.equal(decodePdfDocument({content:bytes.toString('base64')}).length,PDF_LIMIT);
+});
+
+test('wildcard ancestor grants and existing slot grants require review', () => {
+ for (const rules of [{$app:{'.write':true}}, {publicCv:{$version:{'.write':'auth != null'}}}, {publicCv:{v1:{files:{$slot:{'.write':true}}}}}]) assert.throws(()=>mergeRules({rules},fragment),/requires review/);
+});

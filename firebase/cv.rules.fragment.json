@@ -10,7 +10,7 @@
             ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
           },
           "content": {
-            ".validate": "newData.isString() && newData.val().length <= 6990508 && newData.val().beginsWith('JVBERi0')"
+            ".validate": "newData.isString() && newData.val().length <= 6990508 && newData.val().length % 4 == 0 && (newData.val().length < 6990508 || newData.val().endsWith('=')) && newData.val().beginsWith('JVBERi0') && newData.val().matches(/^[A-Za-z0-9+\\/]*={0,2}$/)"
           },
           "updatedAt": {
             ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
